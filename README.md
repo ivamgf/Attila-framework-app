@@ -82,7 +82,9 @@ Pré-requisitos para gerar: JDK 21, Maven e o [WiX Toolset 3.x](https://github.c
 (o jpackage do JDK 21 não aceita WiX 4 ou mais novo). Basta descompactar o `wix314-binaries.zip`
 numa pasta e informá-la em `-WixDir`, ou colocá-la no PATH.
 
-O ícone fica em `src/main/packaging/windows/attila.ico` e os PNGs da janela em
+O ícone é o **pássaro do design system** (Figma "Design System Attila", página *Brand Icons*).
+A imagem original fica em `packaging/attila-bird-source.jpeg`; o gerador remove o fundo, centraliza
+o pássaro e cria `src/main/packaging/windows/attila.ico` e os PNGs da janela em
 `src/main/resources/br/ufsc/egc/attila/icons`. Para regerá-los: `java packaging/IconGenerator.java`.
 
 ## Onde ficam os dados
