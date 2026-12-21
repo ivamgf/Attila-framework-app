@@ -1,0 +1,254 @@
+/*
+ * Attila Framework App — folha de estilo base.
+ * Tokens do Design System Attila (Figma): Roboto; marca #019BCD / #FE7D05 / #454D50;
+ * componentes no estilo Bootstrap (primária #0D6EFD); espaçamentos 2·4·6·8·12·16·20·24·32·40·48 px
+ * expressos em em (base 16px no design → base configurável aqui) para respeitar o zoom.
+ * As cores vêm de variáveis -attila-* definidas na folha dinâmica (ThemeManager).
+ */
+.root {
+    -attila-bg: #F8F9FA;
+    -attila-surface: #FFFFFF;
+    -attila-surface-alt: #F1F3F5;
+    -attila-text: #212529;
+    -attila-text-muted: #5C636A;
+    -attila-border: #D3D3D3;
+    -attila-primary: #0D6EFD;
+    -attila-on-primary: #FFFFFF;
+    -attila-primary-hover: #0B5ED7;
+    -attila-sidebar-bg: #212529;
+    -attila-sidebar-text: #F8F9FA;
+    -attila-sidebar-active: #0D6EFD;
+    -attila-focus: #FE7D05;
+    -attila-danger: #B02A37;
+    -attila-success: #146C43;
+    -attila-warning: #997404;
+    -attila-link: #0A58CA;
+    -attila-brand-blue: #019BCD;
+    -attila-brand-orange: #FE7D05;
+    -attila-brand-neutral: #454D50;
+    -fx-font-family: "Roboto";
+    -fx-font-size: 14px;
+    -fx-background-color: -attila-bg;
+}
+
+.label, .check-box, .radio-button { -fx-text-fill: -attila-text; }
+.text-flow > .text { -fx-fill: -attila-text; }
+
+/* ---------------------------------------------------------------- tipografia (Typography) */
+.display { -fx-font-size: 2.0em; -fx-font-weight: bold; }
+.h1 { -fx-font-size: 1.5em; -fx-font-weight: bold; }
+.h2 { -fx-font-size: 1.25em; -fx-font-weight: bold; }
+.h3 { -fx-font-size: 1.125em; -fx-font-weight: bold; }
+.h4 { -fx-font-size: 1.0em; -fx-font-weight: bold; }
+.caption { -fx-font-size: 0.875em; -fx-text-fill: -attila-text-muted; }
+.muted { -fx-text-fill: -attila-text-muted; }
+.label-strong { -fx-font-weight: bold; }
+.big-number { -fx-font-size: 2.25em; -fx-font-weight: bold; -fx-text-fill: -attila-primary; }
+
+/* ---------------------------------------------------------------- layout */
+.app-header {
+    -fx-background-color: -attila-surface;
+    -fx-border-color: -attila-brand-orange transparent -attila-border transparent;
+    -fx-border-width: 0.25em 0 1px 0;
+    -fx-padding: 0.5em 1em;
+    -fx-spacing: 0.75em;
+    -fx-alignment: center-left;
+}
+.brand-logo { -fx-font-size: 1.5em; -fx-font-weight: bold; -fx-text-fill: -attila-text; }
+.brand-sub { -fx-font-size: 0.7em; -fx-text-fill: -attila-text-muted; }
+.brand-bar { -fx-background-color: -attila-brand-orange; -fx-min-height: 0.25em; -fx-pref-height: 0.25em; }
+
+.sidebar {
+    -fx-background-color: -attila-sidebar-bg;
+    -fx-padding: 1em 0.5em;
+    -fx-spacing: 0.25em;
+    -fx-pref-width: 15em;
+}
+.sidebar .nav-section { -fx-text-fill: -attila-sidebar-text; -fx-opacity: 0.8; -fx-font-size: 0.75em; -fx-padding: 0.75em 0.75em 0.25em 0.75em; }
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: -attila-sidebar-text;
+    -fx-alignment: center-left;
+    -fx-padding: 0.5em 0.75em;
+    -fx-background-radius: 0.375em;
+    -fx-max-width: infinity;
+    -fx-cursor: hand;
+}
+.nav-button:hover { -fx-background-color: derive(-attila-sidebar-bg, 20%); }
+.nav-button:selected { -fx-background-color: -attila-sidebar-active; }
+.nav-button:selected { -fx-text-fill: -attila-on-primary; -fx-font-weight: bold; }
+
+.content { -fx-background-color: -attila-bg; -fx-padding: 1.5em; }
+.page { -fx-spacing: 1em; }
+.page-header { -fx-spacing: 0.75em; -fx-alignment: center-left; }
+.toolbar { -fx-spacing: 0.5em; -fx-alignment: center-left; }
+
+.status-bar {
+    -fx-background-color: -attila-surface;
+    -fx-border-color: -attila-border transparent transparent transparent;
+    -fx-padding: 0.25em 1em;
+    -fx-spacing: 1.5em;
+}
+.status-bar .label { -fx-font-size: 0.8em; -fx-text-fill: -attila-text-muted; }
+
+/* ---------------------------------------------------------------- cards (Cards & modals) */
+.card {
+    -fx-background-color: -attila-surface;
+    -fx-border-color: -attila-border;
+    -fx-border-radius: 0.375em;
+    -fx-background-radius: 0.375em;
+    -fx-padding: 1em;
+    -fx-spacing: 0.5em;
+}
+.card-accent { -fx-border-color: -attila-border -attila-border -attila-border -attila-brand-blue; -fx-border-width: 1px 1px 1px 0.3em; }
+.phase-card { -fx-pref-width: 13em; -fx-min-height: 8em; }
+.phase-number {
+    -fx-background-color: -attila-brand-blue; -fx-background-radius: 1em;
+    -fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-min-width: 2em; -fx-min-height: 2em; -fx-alignment: center;
+}
+.compact .card { -fx-padding: 0.5em; }
+.compact .content { -fx-padding: 0.75em; }
+
+/* ---------------------------------------------------------------- botões (Buttons) */
+.button, .toggle-button, .menu-button {
+    -fx-background-color: -attila-surface;
+    -fx-border-color: -attila-text-muted;
+    -fx-border-radius: 0.375em;
+    -fx-background-radius: 0.375em;
+    -fx-text-fill: -attila-text;
+    -fx-padding: 0.375em 0.75em;
+    -fx-cursor: hand;
+}
+.button:hover, .toggle-button:hover, .menu-button:hover { -fx-background-color: -attila-surface-alt; }
+.button.primary, .button:default {
+    -fx-background-color: -attila-primary;
+    -fx-border-color: -attila-primary;
+    -fx-text-fill: -attila-on-primary;
+}
+.button.primary:hover, .button:default:hover { -fx-background-color: -attila-primary-hover; }
+.button.danger { -fx-border-color: -attila-danger; -fx-text-fill: -attila-danger; }
+.button.link { -fx-background-color: transparent; -fx-border-color: transparent; -fx-text-fill: -attila-link; -fx-underline: true; }
+.no-underline .button.link { -fx-underline: false; }
+.button:disabled, .toggle-button:disabled { -fx-opacity: 0.55; }
+.button.small { -fx-font-size: 0.875em; -fx-padding: 0.25em 0.5em; }
+.toggle-button:selected { -fx-background-color: -attila-primary; -fx-border-color: -attila-primary; }
+.toggle-button:selected { -fx-text-fill: -attila-on-primary; }
+
+/* ---------------------------------------------------------------- inputs (Inputs) */
+.text-field, .text-area, .combo-box-base, .date-picker, .spinner {
+    -fx-background-color: -attila-surface;
+    -fx-border-color: -attila-border;
+    -fx-border-radius: 0.25em;
+    -fx-background-radius: 0.25em;
+}
+.text-field, .text-area .content { -fx-text-fill: -attila-text; }
+.text-area .content { -fx-background-color: -attila-surface; }
+.text-field:focused, .text-area:focused, .combo-box-base:focused { -fx-border-color: -attila-primary; }
+.field-invalid, .field-invalid:focused { -fx-border-color: -attila-danger; -fx-border-width: 2px; }
+.field-error { -fx-text-fill: -attila-danger; -fx-font-size: 0.85em; }
+.field-label { -fx-font-weight: bold; }
+.field-required { -fx-text-fill: -attila-danger; }
+.form-field { -fx-spacing: 0.25em; }
+.search-field { -fx-pref-width: 22em; }
+
+/* ---------------------------------------------------------------- tabelas (Tables) */
+.table-view, .list-view {
+    -fx-background-color: -attila-surface;
+    -fx-border-color: -attila-border;
+    -fx-border-radius: 0.25em;
+}
+.table-view .column-header, .table-view .filler, .table-view .column-header-background {
+    -fx-background-color: -attila-surface-alt;
+}
+.table-view .column-header .label { -fx-font-weight: bold; -fx-text-fill: -attila-text; }
+.table-row-cell { -fx-background-color: -attila-surface; -fx-cell-size: 2.4em; }
+.table-row-cell:odd { -fx-background-color: -attila-surface-alt; }
+.table-row-cell:selected { -fx-background-color: -attila-primary; }
+.table-row-cell:selected .table-cell, .list-cell:selected { -fx-text-fill: -attila-on-primary; }
+.table-cell { -fx-text-fill: -attila-text; }
+.list-cell { -fx-text-fill: -attila-text; }
+.list-cell { -fx-background-color: -attila-surface; -fx-padding: 0.4em 0.6em; }
+.list-cell:selected { -fx-background-color: -attila-primary; }
+.table-view .placeholder .label, .list-view .placeholder .label { -fx-text-fill: -attila-text-muted; }
+
+/* badges de situação */
+.badge { -fx-background-radius: 1em; -fx-padding: 0.1em 0.6em; -fx-font-size: 0.8em; -fx-font-weight: bold; }
+.badge-draft { -fx-background-color: -attila-surface-alt; -fx-text-fill: -attila-text; -fx-border-color: -attila-border; -fx-border-radius: 1em; }
+.badge-progress { -fx-background-color: #FFC107; -fx-text-fill: #000000; }
+.badge-done { -fx-background-color: #146C43; -fx-text-fill: #FFFFFF; }
+.badge-critical { -fx-background-color: #B02A37; -fx-text-fill: #FFFFFF; }
+.badge-insufficient { -fx-background-color: #FFC107; -fx-text-fill: #000000; }
+.badge-adequate { -fx-background-color: #146C43; -fx-text-fill: #FFFFFF; }
+
+/* ---------------------------------------------------------------- abas (Navs & tabs) */
+.tab-pane > .tab-header-area > .tab-header-background { -fx-background-color: -attila-bg; -fx-border-color: transparent transparent -attila-border transparent; }
+.tab-pane > .tab-header-area > .headers-region > .tab { -fx-background-color: transparent; -fx-padding: 0.4em 0.9em; }
+.tab-pane > .tab-header-area > .headers-region > .tab:selected {
+    -fx-background-color: -attila-surface;
+    -fx-border-color: -attila-border -attila-border transparent -attila-border;
+    -fx-border-radius: 0.375em 0.375em 0 0;
+}
+.tab .tab-label { -fx-text-fill: -attila-link; }
+.tab:selected .tab-label { -fx-text-fill: -attila-text; -fx-font-weight: bold; }
+.tab-pane > .tab-content-area { -fx-background-color: -attila-surface; -fx-padding: 1em; }
+
+/* ---------------------------------------------------------------- checklist */
+.criterion-row {
+    -fx-padding: 0.6em 0.4em;
+    -fx-spacing: 0.35em;
+    -fx-border-color: transparent transparent -attila-border transparent;
+}
+.criterion-code { -fx-font-weight: bold; -fx-text-fill: -attila-brand-neutral; -fx-min-width: 4.5em; }
+.criterion-name { -fx-font-weight: bold; }
+.criterion-complementary { -fx-font-size: 0.8em; -fx-text-fill: -attila-text-muted; -fx-font-style: italic; }
+.likert-option {
+    -fx-background-color: -attila-surface;
+    -fx-border-color: -attila-text-muted;
+    -fx-border-radius: 0.25em;
+    -fx-background-radius: 0.25em;
+    -fx-min-width: 2.4em;
+    -fx-min-height: 2.2em;
+    -fx-font-weight: bold;
+}
+.likert-option:selected { -fx-background-color: -attila-primary; -fx-border-color: -attila-primary; }
+.likert-option:selected { -fx-text-fill: -attila-on-primary; }
+.score-pill {
+    -fx-background-color: -attila-surface-alt; -fx-background-radius: 0.375em;
+    -fx-padding: 0.25em 0.6em; -fx-font-weight: bold;
+}
+.category-bar-track { -fx-background-color: -attila-surface-alt; -fx-background-radius: 0.25em; -fx-border-color: -attila-border; -fx-border-radius: 0.25em; }
+.category-bar-fill { -fx-background-color: -attila-brand-blue; -fx-background-radius: 0.25em; }
+.category-bar-fill.critical { -fx-background-color: #B02A37; }
+.category-bar-fill.insufficient { -fx-background-color: #FFC107; }
+.category-bar-fill.adequate { -fx-background-color: #198754; }
+.threshold-line { -fx-background-color: -attila-text; }
+
+/* ---------------------------------------------------------------- toast, vazio, carregando */
+.toast {
+    -fx-background-color: #212529;
+    -fx-background-radius: 0.375em;
+    -fx-padding: 0.75em 1em;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 12, 0, 0, 4);
+    -fx-max-width: 32em;
+}
+.toast .label { -fx-text-fill: #FFFFFF; }
+.toast.error { -fx-background-color: #B02A37; }
+.toast.success { -fx-background-color: #146C43; }
+.empty-state { -fx-alignment: center; -fx-spacing: 0.75em; -fx-padding: 2.5em; }
+.empty-state .h2 { -fx-text-fill: -attila-text; }
+.loading-overlay { -fx-background-color: rgba(128,128,128,0.15); }
+.alert-box {
+    -fx-background-color: -attila-surface-alt; -fx-border-color: -attila-brand-orange;
+    -fx-border-width: 0 0 0 0.3em; -fx-padding: 0.75em; -fx-spacing: 0.5em;
+}
+.alert-box.danger { -fx-border-color: -attila-danger; }
+.alert-box.success { -fx-border-color: -attila-success; }
+
+.scroll-pane, .scroll-pane > .viewport { -fx-background-color: transparent; }
+.separator .line { -fx-border-color: -attila-border; }
+.tooltip { -fx-font-size: 0.95em; -fx-background-color: #212529; -fx-text-fill: #FFFFFF; }
+.dialog-pane { -fx-background-color: -attila-surface; }
+.dialog-pane .header-panel { -fx-background-color: -attila-surface-alt; }
+.dialog-pane > .content.label { -fx-text-fill: -attila-text; }
+.hyperlink { -fx-text-fill: -attila-link; -fx-underline: true; }
+.no-underline .hyperlink { -fx-underline: false; }
