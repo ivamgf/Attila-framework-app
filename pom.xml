@@ -6,7 +6,7 @@
 
     <groupId>br.ufsc.egc</groupId>
     <artifactId>attila-framework-app</artifactId>
-    <version>1.0.0</version>
+    <version>1.0.1</version>
     <name>Attila Framework App</name>
     <description>Aplicação desktop offline para análise de acessibilidade em ambientes imersivos (framework Attila).</description>
 

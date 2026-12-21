@@ -1,6 +1,6 @@
 # Attila Framework App
 
-Aplicação desktop (versão 1.0.0) que apoia a aplicação do **Framework Attila** para avaliação da
+Aplicação desktop (versão 1.0.1) que apoia a aplicação do **Framework Attila** para avaliação da
 acessibilidade de pessoas com deficiência visual em mundos virtuais 3D (metaverso). Funciona
 **offline**, sem login, com os dados guardados localmente num banco **SQLite embutido**.
 
@@ -76,7 +76,9 @@ O resultado fica em `dist/`. O instalador:
 - cria o **atalho na Área de Trabalho** e no **Menu Iniciar** (pasta "Attila"), com o ícone do app;
 - deixa escolher a pasta de instalação e mostra a licença GPLv3;
 - inclui um runtime Java próprio: o usuário final não precisa instalar Java;
-- usa um código de atualização fixo, então uma versão nova substitui a anterior;
+- usa um código de atualização fixo, então uma versão nova substitui a anterior. A versão vem
+  do `pom.xml` (e de `AppInfo.VERSION`, conferida por teste): **suba a versão a cada pacote novo**,
+  pois o Windows Installer recusa instalar por cima da mesma versão (erro 1638);
 - aparece em "Adicionar ou remover programas", de onde pode ser desinstalado (os dados em
   `%APPDATA%\AttilaFrameworkApp` são mantidos).
 

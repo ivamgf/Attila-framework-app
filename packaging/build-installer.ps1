@@ -33,7 +33,10 @@ $root = Split-Path -Parent $PSScriptRoot
 Set-Location $root
 
 $appName    = 'Attila Framework App'
-$appVersion = '1.0.0'
+# Versão lida do pom.xml. O Windows Installer só instala por cima quando a versão
+# é MAIOR que a instalada (mesma versão = erro 1638): suba a versão a cada pacote novo.
+$appVersion = ([xml](Get-Content (Join-Path $root 'pom.xml') -Raw)).project.version
+if ($appVersion -notmatch '^\d+\.\d+\.\d+$') { throw "Versão inválida no pom.xml: '$appVersion' (use X.Y.Z)." }
 $vendor     = 'EGC/UFSC'
 $mainJar    = 'attila-framework-app.jar'
 $mainClass  = 'br.ufsc.egc.attila.Launcher'
@@ -57,7 +60,18 @@ if ($Type -ne 'app-image') {
     Assert-Command 'candle.exe' 'Instale o WiX Toolset 3.x (https://github.com/wixtoolset/wix3/releases) ou use -WixDir.'
 }
 
-Write-Host '==> Compilando e gerando o jar' -ForegroundColor Cyan
+if ($Type -ne 'app-image') {
+    $installed = Get-ItemProperty 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*',
+                                  'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*' -ErrorAction SilentlyContinue |
+                 Where-Object { $_.DisplayName -eq $appName } | Select-Object -First 1
+    if ($installed -and [version]$installed.DisplayVersion -ge [version]$appVersion) {
+        Write-Warning ("A versão $($installed.DisplayVersion) já está instalada neste computador. " +
+                       "O pacote $appVersion não vai instalar por cima: suba a versão no pom.xml " +
+                       "ou desinstale a atual em 'Adicionar ou remover programas'.")
+    }
+}
+
+Write-Host "==> Compilando e gerando o jar (versão $appVersion)" -ForegroundColor Cyan
 $mvnArgs = @('-B', 'clean', 'package')
 if ($SkipTests) { $mvnArgs += '-DskipTests' }
 & mvn @mvnArgs
