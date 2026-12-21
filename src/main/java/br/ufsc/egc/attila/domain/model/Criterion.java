@@ -33,7 +33,7 @@ public record Criterion(String code, Category category, String name, String desc
             return q;
         }
         return switch (type) {
-            case ASSISTIVE_APPROACH -> "A abordagem assistiva atende ao critério: " + lowerFirst(description);
+            case ASSISTIVE_APPROACH -> "A ferramenta assistiva atende ao critério: " + lowerFirst(description);
             case VIRTUAL_WORLD -> "O ambiente ou artefato atende ao critério: " + lowerFirst(description);
             case USER_TEST -> "Na sua experiência, o ambiente atende ao critério: " + lowerFirst(description);
         };

@@ -90,6 +90,25 @@ class ThemeAndI18nTest {
         }
     }
 
+    /** O tutorial não fala de login nem cita ferramentas específicas; a interface usa "ferramentas assistivas". */
+    @Test
+    void tutorialAndTermsFollowTheProductDecisions() throws IOException {
+        Properties pt = bundle("messages.properties");
+        String[] toolNames = {"SeeingVR", "UI Accessibility Plugin", "UAP", "Attila Accessibility VR",
+            "Universal Accessibility XR"};
+        for (String key : pt.stringPropertyNames()) {
+            String value = pt.getProperty(key);
+            assertTrue(!value.toLowerCase().contains("abordage"), "termo antigo em " + key);
+            if (key.startsWith("tutorial.")) {
+                assertTrue(!value.toLowerCase().contains("login"), "login citado em " + key);
+                for (String name : toolNames) {
+                    assertTrue(!value.contains(name), name + " citado em " + key);
+                }
+            }
+        }
+        assertEquals("Ferramentas assistivas", pt.getProperty("nav.approaches"));
+    }
+
     @Test
     void allPatternsAreValidMessageFormats() throws IOException {
         for (String file : new String[] {"messages.properties", "messages_en.properties"}) {

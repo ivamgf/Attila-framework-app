@@ -6,7 +6,7 @@ package br.ufsc.egc.attila.domain.model;
  */
 public enum FrameworkPhase {
     MAPPING(1, "Mapeamento do Virtual World", "Especificação do Virtual World"),
-    APPROACH_ANALYSIS(2, "Análise das Abordagens Assistivas", "Checklist. Relatório parcial"),
+    APPROACH_ANALYSIS(2, "Análise das Ferramentas Assistivas", "Checklist. Relatório parcial"),
     WORLD_ANALYSIS(3, "Análise do Virtual World", "Checklist. Relatório parcial"),
     USER_TESTS(4, "Testes", "Questionário. Relatório parcial"),
     FINAL_REPORT(5, "Relatório Final", "Relatório final");

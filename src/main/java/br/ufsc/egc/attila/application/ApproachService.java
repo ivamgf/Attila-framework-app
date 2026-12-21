@@ -10,7 +10,7 @@ import br.ufsc.egc.attila.domain.validation.Validators;
 import java.util.List;
 import java.util.UUID;
 
-/** Cadastro das abordagens assistivas analisadas na fase 2. */
+/** Cadastro das ferramentas assistivas analisadas na fase 2. */
 public class ApproachService {
 
     private final ApproachRepository approaches;
@@ -28,7 +28,7 @@ public class ApproachService {
     }
 
     public AssistiveApproach get(long id) {
-        return approaches.findById(id).orElseThrow(() -> new NotFoundException("Abordagem assistiva", id));
+        return approaches.findById(id).orElseThrow(() -> new NotFoundException("Ferramenta assistiva", id));
     }
 
     public static AssistiveApproach blank() {
@@ -40,12 +40,12 @@ public class ApproachService {
         return tx.inTransaction(() -> approach.id() == null ? approaches.insert(approach) : approaches.update(approach));
     }
 
-    /** RN03: exclusão bloqueada se a abordagem for usada por avaliações. */
+    /** RN03: exclusão bloqueada se a ferramenta for usada por avaliações. */
     public void delete(long id) {
         tx.run(() -> {
             long refs = evaluations.countByApproach(id);
             if (refs > 0) {
-                throw new ReferencedRecordException("Abordagem assistiva", refs);
+                throw new ReferencedRecordException("Ferramenta assistiva", refs);
             }
             approaches.delete(id);
         });

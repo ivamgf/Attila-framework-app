@@ -37,7 +37,7 @@ class AccessibilityCalculatorTest {
     }
 
     @Test
-    @DisplayName("Abordagens assistivas: nenhum recurso de texto = 0,00%")
+    @DisplayName("Ferramentas assistivas: nenhum recurso de texto = 0,00%")
     void approachTextZero() {
         CategoryResult r = calc.category(Category.TEXT, text(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0));
         assertEquals(0.0, r.percent(), 0.001);

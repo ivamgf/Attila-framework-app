@@ -89,6 +89,7 @@ public final class VirtualWorldView implements View {
         });
         Button add = Ui.withTip(Ui.primary(t("world.new"), e -> createNew()), t("world.new") + " (Ctrl+N)");
         VBox left = new VBox(8, Ui.toolbar(add), search, list);
+        left.getStyleClass().add("master-pane");
         VBox.setVgrow(list, Priority.ALWAYS);
         left.setMinWidth(240);
 
@@ -103,6 +104,7 @@ public final class VirtualWorldView implements View {
 
         SplitPane split = new SplitPane(left, Ui.scroll(detail));
         split.setDividerPositions(0.3);
+        split.getStyleClass().add("master-detail");
         VBox.setVgrow(split, Priority.ALWAYS);
         node = Ui.page(t("nav.worlds"), t("world.subtitle"), split);
         showEmptyDetail();

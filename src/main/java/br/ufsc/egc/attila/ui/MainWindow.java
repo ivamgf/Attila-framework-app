@@ -26,6 +26,9 @@ import javafx.scene.control.Label;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.control.ToggleGroup;
 import javafx.scene.control.Tooltip;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.Region;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyCodeCombination;
 import javafx.scene.input.KeyCombination;
@@ -90,13 +93,32 @@ public final class MainWindow implements Navigator {
 
     // ------------------------------------------------------------------ estrutura
 
+    /** Cabeçalho escuro com a marca do design system: pássaro + "ATTILA" entre barras laranja. */
     private HBox header() {
+        ImageView bird = new ImageView();
+        var url = MainWindow.class.getResource("/br/ufsc/egc/attila/icons/attila-128.png");
+        if (url != null) {
+            bird.setImage(new Image(url.toExternalForm(), 38, 38, true, true));
+        }
+        bird.setAccessibleText(AppInfo.NAME);
+        Region barTop = new Region();
+        barTop.getStyleClass().add("brand-bar");
         Label logo = new Label("ATTILA");
         logo.getStyleClass().add("brand-logo");
+        Region barBottom = new Region();
+        barBottom.getStyleClass().addAll("brand-bar", "brand-bar-short");
+        VBox wordmark = new VBox(2, barTop, logo, barBottom);
+        wordmark.setFillWidth(false);
         Label sub = new Label(t("app.subtitle"));
         sub.getStyleClass().add("brand-sub");
-        VBox brand = new VBox(0, logo, sub);
+        StackPane mark = new StackPane(bird);
+        mark.getStyleClass().add("brand-mark");
+        HBox brand = new HBox(12, mark, wordmark, sub);
+        brand.setAlignment(Pos.CENTER_LEFT);
         brand.setAccessibleText(AppInfo.NAME);
+        // a barra curta acompanha a largura do logotipo, como na marca
+        barTop.prefWidthProperty().bind(logo.widthProperty());
+        barBottom.prefWidthProperty().bind(logo.widthProperty().multiply(0.6));
 
         undoButton.setText(t("action.undo"));
         undoButton.setTooltip(new Tooltip(t("action.undo") + " (Ctrl+Z)"));
@@ -105,11 +127,14 @@ public final class MainWindow implements Navigator {
         redoButton.setTooltip(new Tooltip(t("action.redo") + " (Ctrl+Y)"));
         redoButton.setOnAction(e -> redo());
 
-        Button a11y = Ui.withTip(Ui.button(t("nav.accessibility"), "secondary", e -> show(Section.ACCESSIBILITY)),
+        Button a11y = Ui.withTip(Ui.button(t("nav.accessibility"), null, e -> show(Section.ACCESSIBILITY)),
                 t("a11y.tooltip"));
         Button help = Ui.withTip(Ui.button(t("nav.help"), null, e -> show(Section.HELP)), t("nav.help") + " (F1)");
+        for (Button b : new Button[] {undoButton, redoButton, a11y, help}) {
+            b.getStyleClass().add("header-button");
+        }
 
-        HBox h = new HBox(brand, Ui.grow(), undoButton, redoButton, a11y, help);
+        HBox h = new HBox(8, brand, Ui.grow(), undoButton, redoButton, a11y, help);
         h.getStyleClass().add("app-header");
         h.setAlignment(Pos.CENTER_LEFT);
         return h;
@@ -117,6 +142,8 @@ public final class MainWindow implements Navigator {
 
     private void buildSidebar() {
         sidebar.getStyleClass().add("sidebar");
+        // o menu mantém a largura; o conteúdo é que se ajusta ao espaço restante
+        sidebar.setMinWidth(Region.USE_PREF_SIZE);
         sidebar.setAccessibleText(t("nav.label"));
         addNav(Section.HOME, "nav.home", "1");
         addNav(Section.EVALUATIONS, "nav.evaluations", "2");

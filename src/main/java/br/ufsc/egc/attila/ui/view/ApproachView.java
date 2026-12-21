@@ -32,7 +32,7 @@ import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 import javafx.util.Duration;
 
-/** Abordagens assistivas analisadas na fase 2 do framework. */
+/** Ferramentas assistivas analisadas na fase 2 do framework. */
 public final class ApproachView implements View {
 
     private final AppContext ctx;
@@ -76,6 +76,7 @@ public final class ApproachView implements View {
         });
         Button add = Ui.withTip(Ui.primary(t("approach.new"), e -> createNew()), t("approach.new") + " (Ctrl+N)");
         VBox left = new VBox(8, Ui.toolbar(add), search, list);
+        left.getStyleClass().add("master-pane");
         VBox.setVgrow(list, Priority.ALWAYS);
         left.setMinWidth(240);
         description.setWrapText(true);
@@ -87,6 +88,7 @@ public final class ApproachView implements View {
         fields.put("description", new FormField(t("approach.description"), description, false));
         SplitPane split = new SplitPane(left, Ui.scroll(detail));
         split.setDividerPositions(0.3);
+        split.getStyleClass().add("master-detail");
         VBox.setVgrow(split, Priority.ALWAYS);
         node = Ui.page(t("nav.approaches"), t("approach.subtitle"), split);
         showEmpty();

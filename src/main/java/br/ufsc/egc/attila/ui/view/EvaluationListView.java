@@ -94,11 +94,19 @@ public final class EvaluationListView implements View {
         GridPane filters = new GridPane();
         filters.setHgap(12);
         filters.setVgap(4);
-        filters.addRow(0, label(t("list.search"), search), label(t("list.filter.status"), status),
-                label(t("list.filter.world"), world), label(t("list.sort"), sort), label(t("list.sortDirection"), direction));
-        filters.addRow(1, search, status, world, sort, direction, clear);
+        // pesquisa em linha própria (largura total); filtros e ordenação na linha de baixo
+        filters.add(label(t("list.search"), search), 0, 0, 6, 1);
+        filters.add(search, 0, 1, 6, 1);
+        filters.addRow(2, label(t("list.filter.status"), status), label(t("list.filter.world"), world),
+                label(t("list.sort"), sort), label(t("list.sortDirection"), direction));
+        filters.addRow(3, status, world, sort, direction, clear);
         GridPane.setHgrow(search, Priority.ALWAYS);
-        search.setMinWidth(220);
+        search.setMaxWidth(Double.MAX_VALUE);
+        filters.setVgap(6);
+        // as listas mostram o texto inteiro (sem "..."); a pesquisa ocupa o espaço que sobra
+        for (javafx.scene.control.Control c : new javafx.scene.control.Control[] {status, world, sort, direction, clear}) {
+            c.setMinWidth(javafx.scene.layout.Region.USE_PREF_SIZE);
+        }
 
         buildTable();
 
@@ -155,6 +163,7 @@ public final class EvaluationListView implements View {
         TableColumn<EvaluationRow, String> a = col(t("evaluation.approach"), r -> r.approachName() == null ? "—" : r.approachName());
         a.setPrefWidth(180);
         TableColumn<EvaluationRow, String> ev = col(t("evaluation.evaluator"), r -> r.evaluator() == null ? "" : r.evaluator());
+        ev.setPrefWidth(140);
         TableColumn<EvaluationRow, String> st = col(t("evaluation.status"), r -> r.status().label());
         st.setCellFactory(c -> new javafx.scene.control.TableCell<>() {
             @Override
@@ -166,6 +175,8 @@ public final class EvaluationListView implements View {
                 setAccessibleText(item);
             }
         });
+        st.setPrefWidth(130);
+        st.setMinWidth(120);
         TableColumn<EvaluationRow, String> up = col(t("evaluation.updatedAt"), r -> Ui.format(r.updatedAt()));
         up.setPrefWidth(150);
         table.getColumns().setAll(List.of(title, w, a, ev, st, up));

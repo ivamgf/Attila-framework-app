@@ -56,7 +56,7 @@ public final class PdfReportWriter {
             doc.add(new Paragraph(d.evaluation().title(), h2));
             keyValues(doc, List.of(
                     "Virtual world", d.world() == null ? "—" : d.world().name() + " (" + d.world().platform() + ")",
-                    "Abordagem assistiva", d.approach() == null ? "—" : d.approach().name(),
+                    "Ferramenta assistiva", d.approach() == null ? "—" : d.approach().name(),
                     "Avaliador(a)", nz(d.evaluation().evaluator()),
                     "Situação", d.evaluation().status().label(),
                     "Atualizada em", d.evaluation().updatedAt() == null ? "—" : DATE.format(d.evaluation().updatedAt())));
@@ -73,7 +73,7 @@ public final class PdfReportWriter {
 
             section(doc, "Resultados por fase e categoria");
             PdfPTable t = table(new float[]{3, 2, 2, 2});
-            headerRow(t, "Categoria", "Abordagens assistivas", "Virtual world", "Testes com usuários");
+            headerRow(t, "Categoria", "Ferramentas assistivas", "Virtual world", "Testes com usuários");
             for (Category c : Category.values()) {
                 t.addCell(cell(c.label(), body));
                 for (ChecklistType type : ChecklistType.values()) {

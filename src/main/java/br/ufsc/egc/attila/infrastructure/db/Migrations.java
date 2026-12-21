@@ -28,7 +28,8 @@ public final class Migrations {
     /** Lista ordenada de migrações. Adicione novas versões ao final. */
     static final List<String> SCRIPTS = List.of(
             "V1__init.sql",
-            "V2__seed_approaches.sql");
+            "V2__seed_approaches.sql",
+            "V3__remove_seeded_tools.sql");
 
     public static final int CURRENT_VERSION = SCRIPTS.size();
 

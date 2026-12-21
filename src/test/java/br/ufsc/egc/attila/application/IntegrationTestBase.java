@@ -42,8 +42,11 @@ abstract class IntegrationTestBase {
                 "https://exemplo.org/" + name.replace(' ', '-'), "Ensino de física", "Mundo de teste", null, null));
     }
 
+    /** Ferramenta assistiva cadastrada pelo próprio teste (o sistema não pré-cadastra nenhuma). */
     AssistiveApproach firstApproach() {
-        return ctx.approaches().list("").get(0);
+        return ctx.approaches().list("").stream().findFirst().orElseGet(() -> ctx.approaches().save(
+                new AssistiveApproach(null, UUID.randomUUID().toString(), "Ferramenta de teste", "Fornecedor",
+                        "Plugin", null, null, null, null)));
     }
 
     Evaluation newEvaluation(String title, VirtualWorld world, AssistiveApproach approach) {

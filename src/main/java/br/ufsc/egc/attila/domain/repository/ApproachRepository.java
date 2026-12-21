@@ -4,7 +4,7 @@ import br.ufsc.egc.attila.domain.model.AssistiveApproach;
 import java.util.List;
 import java.util.Optional;
 
-/** Persistência das abordagens assistivas. */
+/** Persistência das ferramentas assistivas. */
 public interface ApproachRepository {
 
     AssistiveApproach insert(AssistiveApproach approach);

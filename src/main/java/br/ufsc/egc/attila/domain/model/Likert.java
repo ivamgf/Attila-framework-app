@@ -12,7 +12,7 @@ public final class Likert {
     public static final int MAX = 5;
 
     private static final List<String> DESCRIPTIONS = List.of(
-            "A abordagem não possui a ferramenta/recurso correspondente ao critério.",
+            "A ferramenta não possui o recurso correspondente ao critério.",
             "Possui a ferramenta, mas ela atende de forma muito limitada ao critério.",
             "Possui a ferramenta, mas atende ao critério de maneira parcial ou com várias limitações.",
             "Possui a ferramenta, e ela atende razoavelmente ao critério, com pequenas limitações.",

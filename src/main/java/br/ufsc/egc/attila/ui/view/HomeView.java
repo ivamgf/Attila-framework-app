@@ -103,14 +103,21 @@ public final class HomeView implements View {
         }
     }
 
+    /** Cartão de contagem (estilo "card" do design system), com rótulo, número e atalho. */
     private VBox counter(long value, String label, Navigator.Section target) {
+        Label caption = new Label(label);
+        caption.getStyleClass().add("stat-label");
         Label n = new Label(String.valueOf(value));
         n.getStyleClass().add("big-number");
-        Hyperlink l = new Hyperlink(label);
+        Hyperlink l = new Hyperlink(t("home.open") + " →");
         l.setOnAction(e -> nav.show(target));
-        VBox v = Ui.card(n, l);
+        l.setAccessibleText(t("home.open") + " " + label);
+        VBox v = Ui.card(caption, n, l);
+        v.getStyleClass().add("stat-card");
         v.setAccessibleText(value + " " + label);
         v.setMinWidth(180);
+        v.setMaxWidth(Double.MAX_VALUE);
+        HBox.setHgrow(v, javafx.scene.layout.Priority.ALWAYS);
         return v;
     }
 

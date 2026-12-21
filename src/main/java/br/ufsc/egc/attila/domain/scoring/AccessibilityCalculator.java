@@ -23,7 +23,7 @@ import java.util.Set;
  *   <li>(2) acessibilidade da categoria = Σ pontuações / nº de critérios × 100;</li>
  *   <li>(3) acessibilidade da fase = média das 7 categorias
  *       (na fase de testes, primeiro calcula-se a média dos participantes);</li>
- *   <li>(4) acessibilidade geral = média das fases (abordagens, virtual world e testes).</li>
+ *   <li>(4) acessibilidade geral = média das fases (ferramentas, virtual world e testes).</li>
  * </ul>
  * Critérios não respondidos contam como 0 (recurso inexistente).
  */
@@ -53,7 +53,7 @@ public final class AccessibilityCalculator {
         return new CategoryResult(category, total, criteria.size(), answered, percent);
     }
 
-    /** Fase com um único questionário (abordagens assistivas ou virtual world). */
+    /** Fase com um único questionário (ferramentas assistivas ou virtual world). */
     public PhaseResult phase(ChecklistType type, Map<String, Integer> answers) {
         List<CategoryResult> results = new ArrayList<>();
         for (Category c : Category.values()) {
@@ -98,7 +98,7 @@ public final class AccessibilityCalculator {
     /**
      * Gera o relatório consolidado.
      *
-     * @param approach     respostas do checklist de abordagens assistivas
+     * @param approach     respostas do checklist de ferramentas assistivas
      * @param world        respostas do checklist do virtual world
      * @param participants respostas de cada participante dos testes
      */

@@ -204,7 +204,7 @@ public final class CriteriaCatalog {
                         "É possível modificar o tamanho da fonte do texto nos objetos e interfaces do metaverso?"},
                 {"Cor da fonte",
                         "Permite a personalização da cor do texto.",
-                        "A abordagem permite a escolha da cor do texto, de forma a atender preferências visuais ou condições específicas de leitura?",
+                        "A ferramenta permite a escolha da cor do texto, de forma a atender preferências visuais ou condições específicas de leitura?",
                         "É possível alterar a cor da fonte nos textos exibidos?"},
                 {"Uso de texto branco e fundo preto / texto amarelo e fundo azul / fundo branco",
                         "Oferece combinações predefinidas de alto contraste.",

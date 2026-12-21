@@ -10,7 +10,7 @@ public record ExportBundle(int formatVersion, int schemaVersion, String appVersi
 
     public static final int FORMAT_VERSION = 1;
 
-    /** Avaliação completa, com virtual world, abordagem, respostas e participantes. */
+    /** Avaliação completa, com virtual world, ferramenta, respostas e participantes. */
     public record EvaluationDto(String uuid, String title, String evaluator, String status, String notes,
                                 String recommendations, String createdAt, String updatedAt,
                                 WorldDto virtualWorld, ApproachDto approach,

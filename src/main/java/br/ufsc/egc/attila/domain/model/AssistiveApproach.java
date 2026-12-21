@@ -3,7 +3,7 @@ package br.ufsc.egc.attila.domain.model;
 import java.time.Instant;
 import java.util.Objects;
 
-/** Abordagem assistiva (framework, plugin ou ferramenta) analisada na fase 2. */
+/** Ferramenta assistiva (framework, plugin ou aplicativo) analisada na fase 2. */
 public record AssistiveApproach(Long id, String uuid, String name, String vendor, String technology,
                                 String reference, String description, Instant createdAt, Instant updatedAt) {
 

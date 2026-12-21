@@ -7,8 +7,8 @@ acessibilidade de pessoas com deficiência visual em mundos virtuais 3D (metaver
 ## Funcionalidades
 
 - Cadastro de **virtual worlds** (com assets: texto, áudio, vídeo, imagem, modelo 3D, cena) e de
-  **abordagens assistivas** (com abordagens iniciais já cadastradas).
-- **Avaliações** com as fases do framework: análise da abordagem assistiva, análise do virtual
+  **ferramentas assistivas** (nenhuma vem pré-cadastrada: o usuário cadastra as que for analisar).
+- **Avaliações** com as fases do framework: análise da ferramenta assistiva, análise do virtual
   world (checklists Likert 0–5 por categoria), testes com usuários (participantes anônimos P01, P02…)
   e relatório final.
 - **Cálculo da acessibilidade**: critério = Likert/5; categoria = Σ/nº de critérios × 100; fase =
@@ -23,6 +23,8 @@ acessibilidade de pessoas com deficiência visual em mundos virtuais 3D (metaver
   (incluindo opções para dislexia), tamanho, zoom, espaçamento, contorno do texto, foco visível,
   redução de movimento, navegação completa por teclado e textos acessíveis para leitores de tela.
 - Interface em português do Brasil (inglês parcial), tutorial inicial e ajuda integrada.
+- Visual baseado no **Design System Attila** (Figma, compatível com Bootstrap): cabeçalho com a
+  marca (pássaro e logotipo ATTILA), cores, tipografia Roboto, espaçamentos e componentes do design system.
 
 ## Requisitos
 

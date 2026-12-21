@@ -95,7 +95,12 @@ public final class Ui {
         VBox body = new VBox(16);
         body.getStyleClass().add("page");
         Label h = heading(title, "h1");
-        body.getChildren().add(h);
+        // barra laranja curta sob o título, como no logotipo do design system
+        Region accent = new Region();
+        accent.getStyleClass().add("title-accent");
+        VBox titleBox = new VBox(6, h, accent);
+        titleBox.getStyleClass().add("page-title");
+        body.getChildren().add(titleBox);
         if (subtitle != null) {
             body.getChildren().add(muted(subtitle));
         }
@@ -118,12 +123,14 @@ public final class Ui {
             case IN_PROGRESS -> "badge-progress";
             case COMPLETED -> "badge-done";
         });
+        l.setMinWidth(Region.USE_PREF_SIZE);
         return l;
     }
 
     public static Label levelBadge(AccessibilityLevel level) {
         Label l = new Label(level.label());
         l.getStyleClass().addAll("badge", "badge-" + level.name().toLowerCase());
+        l.setMinWidth(Region.USE_PREF_SIZE);
         return l;
     }
 

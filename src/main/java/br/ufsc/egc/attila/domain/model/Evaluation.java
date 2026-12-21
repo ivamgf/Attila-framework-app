@@ -5,7 +5,7 @@ import java.util.Objects;
 
 /**
  * Avaliação de acessibilidade: aplicação do framework Attila a um Virtual World e,
- * opcionalmente, a uma abordagem assistiva. É o registro principal do domínio.
+ * opcionalmente, a uma ferramenta assistiva. É o registro principal do domínio.
  */
 public record Evaluation(Long id, String uuid, String title, Long virtualWorldId, Long approachId,
                          String evaluator, EvaluationStatus status, String notes, String recommendations,

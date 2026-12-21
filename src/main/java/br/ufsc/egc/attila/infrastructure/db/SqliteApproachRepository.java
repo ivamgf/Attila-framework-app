@@ -11,7 +11,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-/** Repositório SQLite de abordagens assistivas. */
+/** Repositório SQLite de ferramentas assistivas. */
 public final class SqliteApproachRepository implements ApproachRepository {
 
     private static final String COLS = "id, uuid, name, vendor, technology, reference, description, created_at, updated_at";

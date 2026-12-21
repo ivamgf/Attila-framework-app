@@ -87,7 +87,7 @@ public class EvaluationService {
                 throw new NotFoundException("Virtual world", e.virtualWorldId());
             }
             if (e.approachId() != null && approaches.findById(e.approachId()).isEmpty()) {
-                throw new NotFoundException("Abordagem assistiva", e.approachId());
+                throw new NotFoundException("Ferramenta assistiva", e.approachId());
             }
             return e.id() == null ? evaluations.insert(e) : evaluations.update(e);
         });
