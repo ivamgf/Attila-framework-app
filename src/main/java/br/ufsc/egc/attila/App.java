@@ -18,6 +18,7 @@ import java.util.List;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.geometry.Rectangle2D;
+import javafx.scene.image.Image;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
 import org.slf4j.Logger;
@@ -57,6 +58,7 @@ public final class App extends Application {
     @Override
     public void start(Stage primaryStage) {
         this.stage = primaryStage;
+        setIcons(primaryStage);
         if (startupError != null) {
             Dialogs.error(null, t("startup.error.title"), I18n.error(startupError));
             Platform.exit();
@@ -78,6 +80,16 @@ public final class App extends Application {
                 TutorialDialog.show(primaryStage, ctx);
             }
         });
+    }
+
+    /** Ícone da janela e da barra de tarefas, em vários tamanhos. */
+    private static void setIcons(Stage stage) {
+        for (int size : new int[] {16, 32, 48, 64, 128, 256}) {
+            var url = App.class.getResource("/br/ufsc/egc/attila/icons/attila-" + size + ".png");
+            if (url != null) {
+                stage.getIcons().add(new Image(url.toExternalForm()));
+            }
+        }
     }
 
     /** UC10: os dados confirmados estão íntegros; edições não concluídas podem ser retomadas. */

@@ -53,17 +53,37 @@ Roda os testes JUnit 5 (domínio, serviços, migrações e testes de integraçã
 temporário) e a verificação de cobertura do JaCoCo (mínimo de 70% nas camadas de domínio e
 aplicação). O relatório de cobertura fica em `target/site/jacoco/index.html`.
 
-## Empacotar (instalador Windows)
+## Instalador Windows
+
+O instalador é gerado pelo script [packaging/build-installer.ps1](packaging/build-installer.ps1)
+(jpackage + WiX Toolset 3.x):
 
 ```powershell
-mvn -DskipTests package
-jpackage --name "Attila Framework App" --app-version 1.0.0 `
-  --input target --main-jar attila-framework-app.jar --main-class br.ufsc.egc.attila.Launcher `
-  --type msi --win-menu --win-shortcut --dest dist
+# instalador .exe (padrão); -SkipTests pula os testes
+.\packaging\build-installer.ps1
+
+# instalador .msi, indicando onde está o WiX
+.\packaging\build-installer.ps1 -Type msi -WixDir C:\tools\wix314
+
+# versão portátil (pasta com o executável, não exige WiX)
+.\packaging\build-installer.ps1 -Type app-image
 ```
 
-O tipo `msi`/`exe` exige o WiX Toolset instalado. Use `--type app-image` para gerar uma pasta sem
-instalador.
+O resultado fica em `dist/`. O instalador:
+
+- cria o **atalho na Área de Trabalho** e no **Menu Iniciar** (pasta "Attila"), com o ícone do app;
+- deixa escolher a pasta de instalação e mostra a licença GPLv3;
+- inclui um runtime Java próprio: o usuário final não precisa instalar Java;
+- usa um código de atualização fixo, então uma versão nova substitui a anterior;
+- aparece em "Adicionar ou remover programas", de onde pode ser desinstalado (os dados em
+  `%APPDATA%\AttilaFrameworkApp` são mantidos).
+
+Pré-requisitos para gerar: JDK 21, Maven e o [WiX Toolset 3.x](https://github.com/wixtoolset/wix3/releases)
+(o jpackage do JDK 21 não aceita WiX 4 ou mais novo). Basta descompactar o `wix314-binaries.zip`
+numa pasta e informá-la em `-WixDir`, ou colocá-la no PATH.
+
+O ícone fica em `src/main/packaging/windows/attila.ico` e os PNGs da janela em
+`src/main/resources/br/ufsc/egc/attila/icons`. Para regerá-los: `java packaging/IconGenerator.java`.
 
 ## Onde ficam os dados
 

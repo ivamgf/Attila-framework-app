@@ -41,3 +41,6 @@ data/
 .classpath
 .project
 .settings/
+
+# Instaladores gerados pelo jpackage
+dist/
